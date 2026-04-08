@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>新能源汽车与乡村振兴 | 习近平新时代中国特色社会主义思想概论 | 小组展示</title>
+    <!-- 字体与图标库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefaf2;
+            color: #1e2f2a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: #0f3d2c;
+            padding: 0.9rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0, 20, 0, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: #fae67a;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .logo i {
+            color: #ffc857;
+            margin-right: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #f5efe2;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            border-bottom-color: #ffcd7e;
+            color: #ffecb3;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        /* 封面大区 */
+        .hero {
+            text-align: center;
+            padding: 2.2rem 1.5rem;
+            background: linear-gradient(130deg, #e7f2e3, #fff4e4);
+            border-radius: 48px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f5c46, #bc6f25);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.6rem;
+        }
+        .badge {
+            background: #1f543f;
+            color: #ffeaac;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .sub {
+            font-size: 1.05rem;
+            color: #43644b;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* 卡片设计 */
+        .section-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            border: 1px solid #efe2cd;
+            transition: all 0.2s;
+        }
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #c27e2e;
+            padding-left: 1rem;
+        }
+        .section-title i {
+            color: #b4641a;
+            font-size: 1.6rem;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .card-item {
+            background: #fef8ed;
+            padding: 1.2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .card-item i {
+            font-size: 2rem;
+            color: #2b7a4b;
+            margin-bottom: 0.5rem;
+        }
+        .quote {
+            background: #f0f2e6;
+            padding: 1rem 1.8rem;
+            border-radius: 2rem;
+            border-left: 8px solid #c27e2e;
+            font-style: normal;
+            font-weight: 500;
+            margin: 1rem 0;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1b6b46;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: #1c5a43;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1c5a43;
+            color: #1c5a43;
+        }
+        .btn-outline:hover {
+            background: #1c5a43;
+            color: white;
+        }
+        .btn:hover {
+            background: #0f3d2c;
+            transform: translateY(-2px);
+        }
+        footer {
+            background: #10261f;
+            color: #cfcba8;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+        .hidden-page {
+            display: none;
+        }
+        .active-page {
+            display: block;
+            animation: fadeSlide 0.45s ease-out;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @media (max-width: 720px) {
+            .container { padding: 1rem; }
+            .navbar { flex-direction: column; gap: 8px; }
+            .section-title { font-size: 1.3rem; }
+            .hero h1 { font-size: 1.6rem; }
+        }
+        .data-highlight {
+            background: #e6f4ea;
+            border-radius: 28px;
+            padding: 1rem;
+            text-align: center;
+        }
+        ul.list-styled {
+            margin-left: 1.2rem;
+            line-height: 1.7;
+        }
+        .badge-sm {
+            background: #f2d9b0;
+            color: #6b3f00;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo"><i class="fas fa-charging-station"></i> 乡村振兴·绿色动能 | 习近平思想概论</div>
+    <div class="nav-links">
+        <a href="#" data-page="page1" class="nav-link active">📖 理论·毛概融合</a>
+        <a href="#" data-page="page2" class="nav-link">📈 政策·数据·机遇</a>
+        <a href="#" data-page="page3" class="nav-link">🌾 典型案例·挑战</a>
+        <a href="#" data-page="page4" class="nav-link">🚩 青年使命·结语</a>
+    </div>
+</div>
+
+<div id="app-container" class="container">
+    <!-- 页面1：毛概理论根基 + 新发展理念与乡村振兴内在逻辑 (展示约2~2.5分钟) -->
+    <div id="page1" class="page-content active-page">
+        <div class="hero">
+            <div class="badge"><i class="fas fa-graduation-cap"></i> 习近平新时代中国特色社会主义思想概论 | 小组展示</div>
+            <h1>新能源汽车 · 乡村振兴 · 经济高质量发展</h1>
+            <div class="sub">理论联系实际 · 以人民为中心 · 走中国特色绿色振兴之路</div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-chinese-yuan"></i><span>📚 毛概核心知识点融合</span></div>
+            <div class="grid-4">
+                <div class="card-item"><i class="fas fa-chart-line"></i><h3>新发展理念</h3><p>创新驱动新能源技术，协调城乡布局，绿色低碳引领乡村生态振兴，开放共享推动农村产业升级。</p><span class="badge-sm">毛概第五章</span></div>
+                <div class="card-item"><i class="fas fa-hand-holding-heart"></i><h3>以人民为中心</h3><p>降低农村出行成本，创造就业岗位，让农民共享现代化成果，走向共同富裕。</p><span class="badge-sm">根本立场</span></div>
+                <div class="card-item"><i class="fas fa-cogs"></i><h3>供给侧结构性改革</h3><p>新能源汽车下乡优化农村能源消费结构，培育“光储充”新业态，补齐基础设施短板。</p><span class="badge-sm">经济思想</span></div>
+                <div class="card-item"><i class="fas fa-tree"></i><h3>生态文明思想</h3><p>“绿水青山就是金山银山”，新能源车减少碳排放，保护乡村生态，转化生态价值。</p><span class="badge-sm">两山理论</span></div>
+            </div>
+            <div class="quote">
+                <i class="fas fa-quote-left"></i> 全面推进乡村振兴，要立足特色资源，坚持科技兴农，推动乡村产业发展壮大。新能源汽车产业链长、带动性强，正是新质生产力赋能农业强国的重要抓手。<br>
+                <strong>—— 结合《习近平关于“三农”工作论述摘编》</strong>
+            </div>
+            <div class="data-highlight">
+                <i class="fas fa-car"></i> <strong>理论逻辑闭环：</strong> 新能源汽车产业→技术创新→绿色基建下沉→降低农村物流成本→激活县域消费→农民增收→实现乡村振兴战略总目标。体现了马克思主义政治经济学中生产力与生产关系的辩证统一。
+            </div>
+            <div class="btn-group">
+                <button class="btn" id="toPage2Btn"><i class="fas fa-chart-simple"></i> 查看政策与数据机遇 →</button>
+            </div>
+        </div>
+        <!-- 补充数据亮点 -->
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-charging-station"></i><span>📌 战略背景：新能源汽车与乡村振兴的内在联系</span></div>
+            <p>根据《新能源汽车产业发展规划（2021—2035年）》及中央一号文件，国家大力推进“新能源汽车下乡”，截至2025年一季度，已累计举办超300场下乡活动，带动农村市场销量同比增速持续高于城市。这不仅是经济议题，更是体现中国特色社会主义制度优势——集中力量办大事，有效弥合城乡“新基建”鸿沟。</p>
+        </div>
+    </div>
+
+    <!-- 页面2：政策、数据与乡村振兴机遇 (展示约2分钟) 丰富图表数据 -->
+    <div id="page2" class="page-content hidden-page">
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-chart-line"></i><span>📊 政策支撑 · 关键数据 · 乡村经济新动能</span></div>
+            <div class="grid-4">
+                <div class="card-item"><div class="stat-number">+46%</div><h3>农村新能源渗透率</h3><p>2023→2025复合增长率，远超城市12个百分点，县乡消费潜力释放。</p></div>
+                <div class="card-item"><div class="stat-number">68万+</div><h3>公共充电桩(县乡)</h3><p>2025年目标覆盖全国所有重点乡镇，拉动投资超千亿元。</p></div>
+                <div class="card-item"><div class="stat-number">7.2万个</div><h3>行政村覆盖电商</h3><p>新能源物流车降低“最初一公里”成本，农产品上行效率提升33%。</p></div>
+                <div class="card-item"><div class="stat-number">1:2.3</div><h3>产业带动比</h3><p>新能源汽车每增加1亿元产值，带动乡村相关配套产业2.3亿元。</p></div>
+            </div>
+            <div class="quote">
+                <i class="fas fa-file-invoice"></i> <strong>国家政策合力：</strong> 财政部延续新能源车购置税减免，工信部开展“公共领域车辆全面电动化先行区试点”，同时将充电设施建设纳入乡村建设行动实施方案。乡村振兴促进法明确鼓励绿色低碳交通。
+            </div>
+            <ul class="list-styled" style="margin-top: 10px;">
+                <li><i class="fas fa-check-circle" style="color:#2b7a4b;"></i> <strong>就业机遇：</strong> 充电桩运维、电池检测、乡村旅游接驳专线，预计为县域新增岗位25万个。</li>
+                <li><i class="fas fa-check-circle" style="color:#2b7a4b;"></i> <strong>产业融合：</strong> “新能源+文旅” —— 红色旅游景点电动接驳车，打造零碳景区，提升游客体验。</li>
+                <li><i class="fas fa-check-circle" style="color:#2b7a4b;"></i> <strong>集体经济创新：</strong> 村集体参股光储充一体化电站，收益共享模式壮大村集体经济。</li>
+            </ul>
+            <div class="btn-group">
+                <button class="btn btn-outline" id="backToPage1"><i class="fas fa-arrow-left"></i> 理论回顾</button>
+                <button class="btn" id="toPage3Btn"><i class="fas fa-chalkboard-user"></i> 典型案例与挑战 →</button>
+            </div>
+        </div>
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-lightbulb"></i><span>✨ 从毛概角度认识“机遇”</span></div>
+            <p>新发展格局战略支点：新能源汽车下乡是畅通国内大循环、挖掘县乡消费潜力的关键一招。体现了习近平新时代中国特色社会主义经济思想中“把实施扩大内需战略同深化供给侧结构性改革有机结合”的深刻内涵。</p>
+        </div>
+    </div>
+
+    <!-- 页面3：典型案例 + 挑战与对策 (展示约2~2.5分钟) 内容详实 -->
+    <div id="page3" class="page-content hidden-page">
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-globe-asia"></i><span>🏆 乡村振兴 · 新能源示范案例（可讲2-3个故事）</span></div>
+            <div class="grid-4">
+                <div class="card-item"><i class="fas fa-leaf"></i><h3>浙江安吉“低碳共富”</h3><p>全县电动公交+共享新能源微公交，串联“两山”理论发源地余村，2024年乡村旅游收入增长28%，减排CO₂ 1.8万吨。</p><span class="badge-sm">生态价值转化</span></div>
+                <div class="card-item"><i class="fas fa-solar-panel"></i><h3>安徽金寨“光储充”样板</h3><p>利用光伏扶贫电站闲置土地，建设乡村光储充一体化充电站，村集体年增收超40万元，为村民提供免费夜间充电时段。</p><span class="badge-sm">集体经济创新</span></div>
+                <div class="card-item"><i class="fas fa-tractor"></i><h3>山东寿光“电动农机革命”</h3><p>新能源电动大棚运输车、智慧冷链物流车推广，建成零碳蔬菜基地，每年减少柴油消耗1200吨，助力“寿光模式”绿色升级。</p><span class="badge-sm">农业现代化</span></div>
+                <div class="card-item"><i class="fas fa-road"></i><h3>四川凉山“乡村振兴班线”</h3><p>新能源客运班车连接偏远村庄，票价下降30%，解决出行难，同时促进农产品出山，被央视《焦点访谈》报道。</p><span class="badge-sm">民生改善</span></div>
+            </div>
+            <div class="quote">
+                <i class="fas fa-exclamation-triangle"></i> <strong>当前挑战 & 思政解题思路：</strong> 
+                <ul style="margin-top: 8px; list-style: circle; padding-left: 1.2rem;">
+                    <li>🔌 充电设施“进村难”：电网扩容成本高 → 发挥新型举国体制，政府专项债+电网企业社会责任投资。</li>
+                    <li>💰 农村购车消费信心不足 → 以人民为中心，加大金融贴息、以旧换新补贴，并开展试驾体验活动。</li>
+                    <li>♻️ 动力电池回收压力 → 落实生产者责任延伸制，建立县乡回收服务网点，发展梯次利用。</li>
+                </ul>
+                <strong>—— 坚持问题导向，运用马克思主义矛盾分析法，破解发展不平衡不充分问题。</strong>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" id="backToPage2"><i class="fas fa-chart-simple"></i> 政策数据</button>
+                <button class="btn" id="toPage4Btn"><i class="fas fa-flag-checkered"></i> 青年使命与总结 →</button>
+            </div>
+        </div>
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-microphone-alt"></i><span>📣 课堂互动思考题（思政结合）</span></div>
+            <p><i class="fas fa-question-circle"></i> 结合“乡村振兴”和“绿色发展”理念，谈谈新能源汽车如何成为新时代农村“共同富裕”的助推器？并分享你身边的新能源乡村应用实例。</p>
+        </div>
+    </div>
+
+    <!-- 页面4：青年使命 · 总结号召 + 时代担当 适合2分钟演讲 -->
+    <div id="page4" class="page-content hidden-page">
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-chalkboard-user"></i><span>🎓 青年使命 · 学思践悟</span></div>
+            <div class="quote" style="background: #f6efdd;">
+                <i class="fas fa-quote-right"></i> “当代中国青年生逢其时，施展才干的舞台无比广阔。” 作为新时代大学生，我们应主动将专业所学融入乡村振兴战略，做新能源科普的传播者、乡村调研的实践者。
+            </div>
+            <div class="grid-4">
+                <div class="card-item"><i class="fas fa-microphone-alt"></i><h3>宣传先锋</h3><p>利用新媒体普及新能源下乡政策，破除认知壁垒，讲好绿色振兴故事。</p></div>
+                <div class="card-item"><i class="fas fa-database"></i><h3>技术助农</h3><p>参与农村充电网络数字化设计、智慧能源管理，为基层提供技术方案。</p></div>
+                <div class="card-item"><i class="fas fa-hand-sparkles"></i><h3>志愿服务</h3><p>组织“新能源科普进乡村”活动，开展电池回收环保宣讲，助力生态宜居。</p></div>
+                <div class="card-item"><i class="fas fa-chart-line"></i><h3>政策调研</h3><p>深入县域调研新能源汽车使用痛点，形成报告为地方政府提供决策参考。</p></div>
+            </div>
+        </div>
+        <div class="section-card">
+            <div class="section-title"><i class="fas fa-star-of-life"></i><span>🌾 总结：新能源汽车赋能乡村振兴的宏伟蓝图</span></div>
+            <p>从“毛概”理论高度出发，新能源汽车与乡村振兴的深度融合，体现了中国特色社会主义制度的优越性：</p>
+            <ul class="list-styled" style="margin: 0.5rem 0 1rem 1.5rem;">
+                <li>✅ 贯彻新发展理念——绿色成为乡村高质量发展的底色；</li>
+                <li>✅ 践行以人民为中心——让亿万农民共享现代化成果；</li>
+                <li>✅ 推动构建新发展格局——激活县乡强大内需市场；</li>
+                <li>✅ 促进人与自然和谐共生——建设美丽宜居乡村。</li>
+            </ul>
+            <div class="data-highlight">
+                <i class="fas fa-charging-station"></i> <strong>展望：</strong> 随着V2G（车网互动）、自动驾驶技术在乡村场景落地，未来的乡村将是绿色能源、智慧交通、数字农业深度融合的新形态。让我们以青春之力，在乡村振兴的赛道上跑出最好成绩！
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" id="backToPage3"><i class="fas fa-arrow-left"></i> 典型案例回顾</button>
+                <button class="btn" id="resetToHome"><i class="fas fa-home"></i> 回到理论首页</button>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; font-weight: 500;"><i class="fas fa-graduation-cap"></i> 汇报时长建议：每个板块约2分钟，总时长8-10分钟，可根据课堂节奏灵活调节。</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <i class="fas fa-charging-station"></i> 习近平新时代中国特色社会主义思想概论 | 新能源汽车与乡村振兴经济发展 | 理论联系实际 · 奋进新征程
+</footer>
+
+<script>
+    // 页面管理对象
+    const pages = {
+        page1: document.getElementById('page1'),
+        page2: document.getElementById('page2'),
+        page3: document.getElementById('page3'),
+        page4: document.getElementById('page4')
+    };
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    function showPage(pageId) {
+        Object.values(pages).forEach(page => {
+            if(page) {
+                page.classList.add('hidden-page');
+                page.classList.remove('active-page');
+            }
+        });
+        const activePage = pages[pageId];
+        if(activePage) {
+            activePage.classList.remove('hidden-page');
+            activePage.classList.add('active-page');
+            const containerDiv = document.getElementById('app-container');
+            containerDiv.style.animation = 'none';
+            containerDiv.offsetHeight;
+            containerDiv.style.animation = 'fadeSlide 0.4s ease-out';
+        }
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // 绑定导航点击
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = link.getAttribute('data-page');
+            if(pageId && pages[pageId]) showPage(pageId);
+        });
+    });
+    
+    // 按钮跳转逻辑
+    document.getElementById('toPage2Btn')?.addEventListener('click', () => showPage('page2'));
+    document.getElementById('backToPage1')?.addEventListener('click', () => showPage('page1'));
+    document.getElementById('toPage3Btn')?.addEventListener('click', () => showPage('page3'));
+    document.getElementById('backToPage2')?.addEventListener('click', () => showPage('page2'));
+    document.getElementById('toPage4Btn')?.addEventListener('click', () => showPage('page4'));
+    document.getElementById('backToPage3')?.addEventListener('click', () => showPage('page3'));
+    document.getElementById('resetToHome')?.addEventListener('click', () => showPage('page1'));
+    
+    // 附加键盘快捷键 1 2 3 4 方便演示时快速跳转
+    document.addEventListener('keydown', (e) => {
+        if(e.key === '1') showPage('page1');
+        if(e.key === '2') showPage('page2');
+        if(e.key === '3') showPage('page3');
+        if(e.key === '4') showPage('page4');
+    });
+    
+    // 控制台输出鼓励语
+    console.log("%c🚗 新能源+乡村振兴 | 毛概小组展示8分钟完整版 | 新时代·新青年·新使命", "color:#1f5e46; font-size:14px; background:#ffe6b3; padding:4px;");
+</script>
+</body>
+</html>
